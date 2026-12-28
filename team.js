@@ -45,7 +45,7 @@ const blocks=[
 ['Кому вы отправили последнее сообщение вчера вечером? Сегодня мы разбираемся, с чего начинается подготовка ко сну.','Телефон уже лежит на столе, но экран снова загорелся. Мы решили присмотреться к привычкам, с которыми заканчивается наш день.']]
 const labels=['Основной текст','Заголовок к обложке','Раскадровка','Выходные сведения','Вступление']
 function progress(i){return [i,i+5,i+10].filter(k=>state[k]?.done).length}
-function htmlBoard(){if(q('lobbyChoice'))return mapDesk()
+function htmlBoard(){if(q('lobbyChoice'))return vacancies()
 return data.map((d,i)=>`<div class=rows><b>${d[0]}</b> ${esc(room.members[i]?.nick||'')} ${ownRoles().includes(i)?'· вы':''}<br>${!room.members[i]?room.mine===null?`<button onclick="lobby()">Посмотреть роли →</button>`:'Свободно':room.members[i].pick!=null?'✓ В номере':progress(i)+'/3 · '+(progress(i)==3?'Выбирает материал':'В работе')}</div>`).join('')}
 function spread(){
  let r=room?room.members:Object.fromEntries(data.map((_,i)=>[i,{pick:0}])), ready=Object.values(r).filter(x=>x.pick!=null).length

@@ -44,28 +44,17 @@ function roleTabs(){
  if(ownRoles().length<2)return ''
  return '<div class=roleTabs><small>Мои роли</small>'+ownRoles().map(i=>`<button aria-pressed="${room.mine===i}" onclick="changeRole(${i})">${data[i][0]}${room.final?.[i+1]?.done?' ✓':''}</button>`).join('')+'</div>'
 }
-const deskIcons=[
-'M7 4h20v24H7z M11 10h12m-12 5h9m-9 5h6 M19 27l2-6 8-8 4 4-8 8z',
-'M3 10h7l3-5h10l3 5h7v18H3z M24 19a6 6 0 1 1-12 0 6 6 0 0 1 12 0M27 14h3',
-'M3 6h30v23H3z M8 6v23M28 6v23M14 12l9 5-9 6z M3 12h5m-5 6h5m-5 6h5m20-12h5m-5 6h5m-5 6h5',
-'M18 4v24M7 10h22M10 29h16M7 10L2 21h10zM29 10l-5 11h10z',
-'M4 5h24v25H7a3 3 0 0 1-3-3z M28 12h5v15a3 3 0 0 1-3 3h-4M9 11h14M9 16h6v8H9zM19 17h4m-4 6h4']
-function mapDesk(){
- const n=data.filter((_,i)=>room?room.members[i]?.pick!=null:progress(i)===3).length
- return `<div class=mapHead><b>Карта редакции</b><span>${n} / 5 отделов готовы</span></div><div class=workmap>`+data.map(([r],i)=>{
- const m=room?.members[i],self=ownRoles().includes(i),free=room&&!m,done=room?m?.pick!=null:progress(i)===3
- const call=room?'takeRole('+i+')':progress(i)===3?'third('+i+')':['mission','desk','third'][progress(i)]+'('+i+')'
- return `<article class="folderMap ${room?.mine===i?'active':''} ${done?'filed':''}"><button class=coverMap onclick="${call}" ${room&&m&&!self?'disabled':''}><svg viewBox="0 0 36 34" aria-hidden=true><path d="${deskIcons[i]}"/></svg><small>Отдел 0${i+1}</small><strong>${r}</strong><span>${free?(ownRoles().length?'+ Совместить':'+ Занять роль'):m?esc(m.nick||'Участник')+(self?' · вы':''):staff[i][2]}</span></button>
- <div class=routeDots>${[0,1,2].map(k=>`<button title="${esc(jobs[i+k*5][0])}" aria-label="${r}, станция ${k+1}" onclick="${room?'changeRole('+i+','+k+')':['mission','desk','third'][k]+'('+i+')'}" ${room&&!self||k>progress(i)?'disabled':''}>${state[i+5*k]?.done?'✓':k+1}</button>`).join('')}</div>
- <small>${done?'✓ В номер':progress(i)+'/3 · '+(progress(i)===3?'Передать материал':'станции')}</small></article>`
- }).join('')+`<button class=printMap onclick="issue()"><small>Полоса № 01</small><strong>Наш выпуск</strong><span>${n===5?'К финалу →':'Открыть макет →'}</span></button></div>`
+function vacancies(){
+ const open=data.flatMap(([role],i)=>room.members[i]?[]:[`<div class=rows><button class=pill onclick="takeRole(${i})">${role} →</button> ${staff[i][0]}</div>`]).join('')
+ if(room.mine!=null)return open?'<details><summary>Совместить роли</summary>'+open+'</details>':''
+ return open?'<h3>Выбери свободную роль</h3>'+open:'<p>Все роли заняты.</p>'
 }
 function showTeam(){
  const i=room.mine,m=room.members[i]
  draw(`<section class=inside id=lobbyChoice>${topbar()}<div class=invite><strong>${room.code}</strong>${qrButton(room.code)}<button class=pill onclick="shareRoom(this)">Ссылка команды</button><button onclick="gate()">Другая команда →</button></div>
  <h2 id=edition>${esc(room.name||'Новая редакция')}</h2>${m?'<details><summary>Изменить подпись и данные редакции</summary>'+identity()+'</details>':identity()}
- <p>${m?'Нажми на свою папку, чтобы сменить отдел. Если вас меньше пяти, можно занять свободные роли.':'Нажми на папку, чтобы взять роль. Каждому отделу нужно пройти три станции и передать материал в общий выпуск.'}</p>
- <div id=roster>${mapDesk()}</div>
+ <div id=roster>${vacancies()}</div>
+ <button class=pill onclick="issue()">Наш выпуск →</button>
  ${m?`<div class=work><div><h3>${data[i][0]}</h3>${profile(i)}${[0,1,2].map(j=>`<div class=rows><button ${progress(i)<j?'disabled':''} onclick="changeRole(${i},${j})">0${j+1} · ${jobs[i+j*5][0]} ${progress(i)>j?'✓':'→'}</button></div>`).join('')}</div>
  <aside class=panel><small>${labels[i]}</small>${progress(i)<3?'<p>Пройди три станции, чтобы выбрать материал для общей полосы.</p>':blocks[i].map((txt,j)=>`<button class=slot onclick="sendPick(${j})">${txt}<br><b>${m.pick===j?'✓ В номере':'Передать в номер →'}</b></button>`).join('')}</aside></div>`:data.map(([r],j)=>'<details><summary>'+r+' · обязанности</summary>'+profile(j)+'</details>').join('')}</section>`)
  watch('lobby')
