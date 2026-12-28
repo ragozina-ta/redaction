@@ -1,0 +1,27 @@
+.mapHead,.roleTabs,.byline,.strip,.sortTargets{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.mapHead{justify-content:space-between;border-block:3px double;padding:10px 0;margin-top:22px;font:700 19px Georgia}
+.mapHead span,.byline label,.workmap small,.playHint,.marked,.roleTabs{font:700 13px/1.5 Arial;letter-spacing:.025em}
+.byline{align-items:end;margin:12px 0}.byline input{width:100%;display:block;min-height:42px;margin-top:4px;padding:8px;background:#fffdf6;border:1px solid #8d877a;font-size:17px}
+.byline label{flex:1 1 210px}.workmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;padding:24px 16px 16px;background:repeating-linear-gradient(0deg,#19263b0a 0 1px,transparent 1px 25px),#e7dfcd;margin-bottom:24px}
+.folderMap,.printMap{position:relative;min-width:0;background:#fffaf0;border:1px solid #aea28d;box-shadow:2px 3px 0 #171d2e20;padding:14px;overflow-wrap:anywhere}
+.folderMap:before{content:"";position:absolute;left:-1px;top:-8px;width:35%;height:7px;background:#ccac73;border:1px solid #aea28d;border-bottom:none}
+.folderMap.active{outline:2px solid var(--red)}.folderMap.filed:before,.folderMap.active:before{background:var(--red)}
+.coverMap{display:block;width:100%;padding:0;text-align:left;min-height:84px}.coverMap:disabled{color:inherit;opacity:1;cursor:default}
+.coverMap svg{width:34px;float:right;stroke:var(--red);stroke-width:1.8;fill:none}.coverMap strong,.printMap strong{display:block;font:700 clamp(18px,2vw,26px)/1.1 Georgia;margin:9px 0}.coverMap span,.printMap span{font-size:14px}
+.printMap{background:#18233a;color:#fff9ea;text-align:center;border:5px double #faf1de}.roleTabs{margin:16px 0}.roleTabs button,.routeDots button,.strip button{border:1px solid;padding:8px 12px;font-size:15px;min-height:38px}.routeDots{display:flex;gap:5px;margin:14px 0 6px}
+.roleTabs [aria-pressed=true],.strip [aria-pressed=true],.sortTargets [aria-pressed=true],.sortTargets button:hover:not(:disabled){background:var(--red);color:white}
+.qrSheet{max-width:min(92vw,460px);background:#fffaf1;color:#19243a;text-align:center;padding:20px;border:5px double}.qrSheet form{text-align:right}.qrSheet h3{letter-spacing:.14em;margin:6px 0}.qrSheet svg{width:min(100%,46vh);height:auto;display:block;margin:auto}.qrSheet::backdrop{background:#141c2cc9}
+.caseCard{background:#fffcf5;display:flow-root;padding:16px;margin:15px 0;border-left:5px solid var(--red);box-shadow:1px 3px 2px #19223326;cursor:grab}.caseCard[hidden]{display:none}.caseCard h3{font:700 21px/1.35 Georgia;margin:10px 0}
+.cardDeck.t1 .snapshot{float:none;width:min(100%,300px);margin:10px auto;background-repeat:no-repeat}
+.sortTargets button{flex:1 1 140px;padding:12px 8px;border:2px dashed #958164;min-height:76px;font-weight:700}.sortTargets small{display:block;font-size:11px;margin-top:5px;color:inherit}.t3 .sortTargets button{border:4px double;transform:rotate(-1deg)}
+.playHint,.marked{padding:12px 0}.marked{color:var(--red);min-height:44px}.monitor{background:#161f33;color:#fff9eb;padding:18px;font-family:monospace}.monitor output{display:block;min-height:56px}.monitor input{width:100%;accent-color:#e25944}.t0 .piece input:checked+span{background:#f9dc85}.t2 .piece input:checked+span:after{content:"✂ ЗАМЕНИТЬ";display:block;font-weight:bold}
+@media(max-width:850px){.workmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.workmap{padding:16px 6px 6px;gap:16px 6px}.folderMap,.printMap{padding:9px}.coverMap svg{width:21px}.coverMap strong{font-size:17px}.routeDots button{min-width:0;flex:1;padding:5px}.caseCard h3{font-size:18px}.mapHead{font-size:17px}.strip{gap:4px}}
+@media print{.roleTabs,.qrSheet,.byline,.workmap,.mapHead{display:none!important}}
+.workmap button:disabled:after,.sortTargets button:disabled:after{content:none}
+.workmap .coverMap:disabled{opacity:1}.byline input{box-sizing:border-box;max-width:100%}
+#edition,.byline,.roleTabs,.teacherView td,#diploma{overflow-wrap:anywhere}
+#lobbyChoice summary{cursor:pointer;padding:8px 0;font-weight:bold}
+.caseCard small{display:block;margin-bottom:10px}
+.roleTabs{width:100%}.roleTabs button{background:#fffcf5}.roleTabs button[aria-pressed=true]{color:white;background:var(--red)}
+.routeDots button:enabled:hover,.coverMap:enabled:hover{color:var(--red)}
